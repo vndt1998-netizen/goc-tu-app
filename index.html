@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện gốc từ IELTS</title>
+<meta name="claude:search" content="Ứng dụng luyện từ vựng tiếng Anh theo gốc từ, tiền tố và hậu tố, kèm trọng âm, từ nối, collocation và cấu trúc câu IELTS. Người học trả lời trắc nghiệm, ghép mảnh từ, nghe phát âm, và thẻ được hẹn ôn lại theo lặp lại ngắt quãng. Giao diện nền xanh rừng đậm với thẻ bài lớn ở giữa, giống một ứng dụng flashcard như Anki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1611);--ink:light-dark(#10201a,#e6f0ea);--mute:light-dark(#53665d,#9db3a7);
+--field:#0d3a2b;--fieldInk:#eaf6ef;--lime:#c8f03c;--card:light-dark(#ffffff,#11251d);--line:light-dark(#dbe6e0,#23392f);
+--soft:light-dark(#eef5f0,#13291f);--ok:light-dark(#178a4a,#5bd690);--bad:light-dark(#c8392b,#ff7a6a);--okbg:light-dark(#e3f6ea,#123a24);--badbg:light-dark(#fde9e6,#3a1814)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--field);color:var(--fieldInk);padding-bottom:clamp(28px,5vw,64px)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px;font-weight:800}
+h3{margin:0 0 6px;font-size:18px}
+.lede{margin:0;max-width:62ch;color:#bcd6c8}
+.top{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px}
+.stat b{display:block;font-size:30px;line-height:1;color:var(--lime);font-weight:800}
+.stat span{font-size:13px;color:#bcd6c8}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 18px 40px rgba(0,0,0,.25);min-height:360px;display:flex;flex-direction:column}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-bottom:14px;flex-wrap:wrap}
+.pill{background:var(--soft);border-radius:99px;padding:3px 10px;font-weight:600}
+.prompt{font-size:clamp(28px,5vw,46px);font-weight:800;line-height:1.1;margin:6px 0 8px;overflow-wrap:anywhere;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.prompt.sent{font-size:clamp(19px,2.6vw,24px);font-weight:600;line-height:1.4}
+.blank{display:inline-block;min-width:4em;border-bottom:3px solid var(--lime);color:var(--ok)}
+.q{color:var(--mute);margin:0 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.opt{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:500;display:flex;gap:10px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--ok)}
+.opt kbd{font:600 12px/1 "Be Vietnam Pro",sans-serif;background:var(--soft);border-radius:6px;padding:5px 7px;color:var(--mute)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.say{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);flex:none;display:inline-grid;place-items:center}
+.say svg{width:20px;height:20px;fill:currentColor}
+.say.on{background:var(--lime);color:#10201a}
+.explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft)}
+.explain p{margin:4px 0}
+.verdict{font-weight:800}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.part{border-radius:10px;padding:6px 10px;background:var(--card);border:1px solid var(--line);text-align:center}
+.part b{display:block;font-size:18px}
+.part small{color:var(--mute);font-size:13px}
+.next{margin-top:auto;padding-top:16px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:0;background:var(--field);color:#fff;font-weight:600}
+:root[data-theme=dark] .btn{background:var(--lime);color:#10201a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--lime);color:#10201a}}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.syl{display:flex;flex-wrap:wrap;gap:8px}
+.syl .opt{min-width:64px;justify-content:center;font-size:22px;font-weight:700}
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:56px;padding:8px;border-radius:12px;border:2px dashed var(--line);margin-bottom:12px}
+.chip{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:18px}
+.chip.used{opacity:.3}
+.side{background:rgba(255,255,255,.06);border-radius:18px;padding:20px;color:var(--fieldInk)}
+.side h3{color:#fff}
+.side label{font-size:14px;color:#bcd6c8;display:block;margin:12px 0 4px}
+select,input[type=search]{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);padding:8px 12px;background:var(--card);color:var(--ink);width:100%}
+.week{display:flex;gap:4px;align-items:end;height:70px;margin-top:10px}
+.week div{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px;height:100%;font-size:12px;color:#bcd6c8}
+.week i{display:block;width:100%;background:var(--lime);border-radius:4px 4px 0 0;min-height:2px}
+.save{font-size:13px;color:#bcd6c8;margin-top:12px}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.deck{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.deck:hover{border-color:var(--ok)}
+.deck p{margin:0;color:var(--mute);font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;background:var(--ok)}
+.deck small{color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding-bottom:6px}
+.tab{flex:none;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.tab[aria-pressed=true]{background:var(--field);color:#fff;border-color:var(--field)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:800;white-space:nowrap}
+.alt{background:var(--soft)}
+.methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.methods div{border-top:3px solid var(--field);padding-top:10px}
+.methods p{margin:0;color:var(--mute)}
+.done{text-align:center;margin:auto 0;padding:20px 0}
+.done b{font-size:48px;color:var(--ok);display:block;line-height:1}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.opt,.deck,.chip{transition:border-color .15s,background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Luyện gốc từ IELTS</h1>
+    <p class="lede">Tách từ thành mảnh, đoán nghĩa không cần tra. Mỗi thẻ trả lời đúng sẽ được hẹn ôn lại đúng lúc sắp quên.</p>
+   </div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="grid">
+   <section class="card" id="card" aria-live="polite"></section>
+   <aside class="side">
+    <h3>Hôm nay</h3>
+    <div id="today"></div>
+    <div class="week" id="week" aria-label="Số thẻ đã làm 7 ngày qua"></div>
+    <label for="goal">Thẻ mới mỗi ngày</label>
+    <select id="goal"><option>5</option><option>10</option><option selected>15</option><option>25</option><option>40</option></select>
+    <label for="voice">Tốc độ đọc</label>
+    <select id="voice"><option value="0.8">Chậm</option><option value="1" selected>Bình thường</option></select>
+    <p class="save" id="save">Đang kết nối nơi lưu tiến độ…</p>
+   </aside>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Chọn bộ để luyện riêng</h2>
+  <div class="decks" id="decks"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Tra cứu nhanh</h2>
+  <div class="scroll" id="tabs" role="toolbar" aria-label="Chọn bộ tra cứu"></div>
+  <p><input type="search" id="find" placeholder="Tìm mảnh từ, nghĩa hoặc ví dụ…" aria-label="Tìm"></p>
+  <div class="scroll"><table class="stack" id="lib"></table></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Vì sao cách luyện này giúp nhớ lâu</h2>
+  <div class="methods">
+   <div><h3>Lặp lại ngắt quãng</h3><p>Đúng thì thẻ được hẹn lại sau 1, 3, 7, 14, 30 rồi 60 ngày. Sai thì quay lại ngay trong buổi và hôm sau. Bạn ôn đúng lúc não sắp quên, nên tốn ít công mà nhớ lâu.</p></div>
+   <div><h3>Gợi nhớ chủ động</h3><p>Bạn phải tự chọn đáp án trước khi xem giải thích. Việc cố nhớ lại khắc từ sâu hơn nhiều so với đọc đi đọc lại.</p></div>
+   <div><h3>Học xen kẽ</h3><p>Bài "Ôn hôm nay" trộn tiền tố, gốc từ, từ nối, collocation. Não phải nhận ra dạng bài, giống lúc đi thi thật.</p></div>
+   <div><h3>Mã hóa sâu</h3><p>Mỗi từ được tách thành mảnh có nghĩa kèm mẹo liên tưởng. Nhớ một gốc như "spect = nhìn" là mở khóa cả họ từ.</p></div>
+   <div><h3>Tự tạo ra từ</h3><p>Chế độ "Ghép từ" bắt bạn tự lắp mảnh thành từ đúng. Thứ gì tự tay tạo ra thì nhớ lâu hơn thứ được cho sẵn.</p></div>
+   <div><h3>Nghe và nhìn cùng lúc</h3><p>Bấm loa để nghe từ và câu. Gắn âm thanh với chữ viết giúp nhớ cả cách đọc lẫn trọng âm.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Tiến độ lưu vào tài khoản Claude của bạn khi đăng nhập, và luôn có bản dự phòng trên trình duyệt này. Phím tắt: 1 đến 4 để chọn, Enter để sang thẻ tiếp.</div></footer>
+
+<script>
+{
+// ---------- DATA ----------
+const P=[
+["un-","không, ngược lại","unhappy, unlock, unemployment","Hay đi với tính từ đuôi -able: unbelievable"],
+["in-","không","incorrect, inevitable, insufficient","Đổi thành im-/il-/ir- tùy chữ cái đứng sau"],
+["im-","không (đứng trước p, b, m)","impossible, imbalance, immature","in + p khó đọc nên n thành m"],
+["il-","không (đứng trước l)","illegal, illiterate, illogical","in + l thành il: nhân đôi chữ l"],
+["ir-","không (đứng trước r)","irregular, irrelevant, irreversible","in + r thành ir: nhân đôi chữ r"],
+["dis-","không, làm ngược lại","disagree, disappear, disadvantage","appear (xuất hiện) → disappear (biến mất)"],
+["non-","không phải là","non-profit, non-renewable, nonsense","Hay gặp trong bài Reading về môi trường"],
+["mis-","sai, nhầm","misunderstand, mislead, misuse","Nghĩ tới 'miss' = trượt mục tiêu"],
+["anti-","chống lại","antibiotic, antisocial, antivirus","antivirus = chống virus"],
+["counter-","đối lại, ngược chiều","counterpart, counterproductive","counter-attack = phản công"],
+["re-","lại, trở lại","rebuild, recycle, reconsider","re-play = chơi lại"],
+["pre-","trước","predict, prehistoric, prevent","preview = xem trước"],
+["post-","sau","postpone, postgraduate, post-war","P.S. (post script) = viết sau"],
+["fore-","trước (thời gian, vị trí)","forecast, foresee, forehead","weather forecast = dự báo trước"],
+["over-","quá mức, bên trên","overpopulation, overestimate, overweight","over = vượt qua vạch"],
+["under-","dưới, chưa đủ","underestimate, underpaid, underground","under = phía dưới vạch"],
+["super-","bên trên, vượt trội","supervise, superior, supermarket","Superman bay ở trên"],
+["sub-","dưới","subway, submarine, substandard","submarine = dưới biển"],
+["inter-","giữa, lẫn nhau","international, interact, internet","internet = mạng nối giữa các mạng"],
+["trans-","xuyên qua, chuyển","transport, transform, transatlantic","transfer = chuyển khoản"],
+["ex-","ra ngoài; cựu","export, exclude, ex-president","exit = lối ra"],
+["in- (vào)","vào trong","include, import, income","Cẩn thận: in- không phải lúc nào cũng là 'không'"],
+["con-/com-/co-","cùng nhau","connect, combine, cooperate","co-worker = đồng nghiệp"],
+["de-","xuống, bỏ đi","decrease, deforestation, decline","de- như nút xóa"],
+["auto-","tự mình","automatic, autobiography, autonomy","ô tô (auto) = tự chạy"],
+["bi-","hai","bilingual, bicycle, biannual","bicycle = xe hai bánh"],
+["mono-","một","monotonous, monopoly, monologue","monotonous = một giọng đều đều, nhàm chán"],
+["multi-","nhiều","multinational, multicultural, multimedia","multitask = làm nhiều việc"],
+["semi-","một nửa","semicircle, semi-final, semi-detached","semi-final = bán kết"],
+["micro-","rất nhỏ","microscope, microorganism, microwave","micro = siêu nhỏ"],
+["tele-","xa","telephone, television, telescope","telescope = kính nhìn xa"],
+["en-","làm cho, đưa vào","enable, enlarge, endanger","endangered species = loài bị đẩy vào nguy hiểm"],
+["mal-","xấu, tệ","malnutrition, malfunction, malpractice","malware = phần mềm độc hại"],
+["out-","vượt hơn; ra ngoài","outnumber, outperform, outcome","outperform = làm tốt hơn"]];
+
+const R=[
+["dict","nói","predict, dictionary, contradict","dictation = đọc chính tả"],
+["port","mang, chở","transport, import, portable","port = cảng, nơi mang hàng đến"],
+["spect","nhìn","inspect, perspective, spectator","spectacles = cặp kính"],
+["vis/vid","nhìn thấy","visible, vision, evidence","video = thứ để nhìn"],
+["aud","nghe","audience, audible, audio","audio = âm thanh"],
+["scrib/script","viết","describe, prescription, manuscript","script = kịch bản"],
+["graph/gram","viết, vẽ","biography, paragraph, diagram","graph = biểu đồ trong Task 1"],
+["struct","xây dựng","construct, structure, infrastructure","construction site = công trường"],
+["ject","ném","reject, project, inject","project = ném ý tưởng ra phía trước"],
+["duc/duct","dẫn dắt","produce, reduce, educate","educate = dẫn ra khỏi sự ngu dốt"],
+["mit/miss","gửi, phóng","transmit, emission, mission","missile = tên lửa được phóng đi"],
+["tract","kéo","attract, distract, tractor","tractor = máy kéo"],
+["rupt","vỡ, gãy","interrupt, erupt, corrupt","bankrupt = vỡ nợ"],
+["vert/vers","quay, xoay","convert, reverse, diverse","reverse = quay ngược lại"],
+["cred","tin","credible, credit, incredible","credit card = thẻ ngân hàng tin bạn trả được"],
+["fer","mang","transfer, prefer, ferry","ferry = phà mang người qua sông"],
+["pend/pens","treo; cân, trả","depend, suspend, expensive","pendant = mặt dây chuyền treo"],
+["ced/ceed/cess","đi","proceed, exceed, access","exceed = đi quá giới hạn"],
+["cap/cept/ceive","lấy, nắm","capture, accept, receive","capture = bắt giữ"],
+["fac/fact/fect","làm","factory, manufacture, effect","factory = nơi làm ra hàng"],
+["pos/pon","đặt","impose, postpone, component","position = vị trí được đặt"],
+["mov/mot/mob","di chuyển","movement, motivate, mobile","mobile phone = điện thoại di động"],
+["tain/ten","giữ","maintain, contain, retain","container = vật để giữ hàng"],
+["voc/vok","gọi, giọng","vocal, advocate, provoke","vocabulary = những từ dùng để gọi tên"],
+["bio","sự sống","biology, biodiversity, antibiotic","bio = sinh học"],
+["geo","trái đất","geography, geology, geothermal","geo = địa"],
+["logy","môn học, khoa học","psychology, ecology, technology","-logy = -học"],
+["chron","thời gian","chronic, chronological, synchronize","chronic disease = bệnh mãn tính, kéo dài"],
+["phon","âm thanh","telephone, microphone, symphony","phonics = cách đọc chữ"],
+["photo","ánh sáng","photograph, photosynthesis","photo = ảnh, vẽ bằng ánh sáng"],
+["therm","nhiệt","thermometer, thermal, geothermal","thermos = bình giữ nhiệt"],
+["hydr","nước","hydrogen, dehydrated, hydropower","hydropower = thủy điện"],
+["psych","tâm trí","psychology, psychiatrist","psycho = liên quan tới tâm lý"],
+["dem","người dân","democracy, epidemic, demography","democracy = dân làm chủ"],
+["urb","thành phố","urban, suburb, urbanization","suburb = vùng ven thành phố"],
+["popul","dân chúng","population, popular, populate","popular = được nhiều người thích"],
+["leg","luật","legal, legislation, legitimate","illegal = trái luật"],
+["equ","bằng nhau","equal, equality, equator","equator = xích đạo chia đều Trái Đất"],
+["manu","bàn tay","manual, manufacture, manuscript","manual = làm bằng tay"],
+["ped","bàn chân","pedestrian, pedal","pedal = bàn đạp"],
+["vit/viv","sống","vital, survive, vivid","vitamin = chất cho sự sống"],
+["mort","chết","mortal, mortality, immortal","immortal = bất tử"],
+["nov","mới","novel, innovate, renovate","renovate = làm mới lại nhà"],
+["fin","kết thúc, giới hạn","final, finite, infinite","finish = kết thúc"],
+["sens/sent","cảm nhận","sensitive, sensible, consent","sense = giác quan"]];
+
+const S=[
+["-tion/-sion","Danh từ","hành động, quá trình","education, decision, pollution","Trọng âm rơi vào âm tiết ngay trước: eduCAtion"],
+["-ment","Danh từ","kết quả của hành động","development, government, employment","Không đổi trọng âm: deVElop → deVElopment"],
+["-ness","Danh từ","trạng thái, tính chất","happiness, awareness, kindness","Không đổi trọng âm"],
+["-ity","Danh từ","tính chất","ability, equality, diversity","Trọng âm rơi vào âm tiết ngay trước: aBIlity"],
+["-ance/-ence","Danh từ","tình trạng, sự việc","importance, difference, existence","Thường giữ trọng âm của từ gốc"],
+["-er/-or","Danh từ","người làm việc gì","teacher, inventor, employer","Không đổi trọng âm"],
+["-ee","Danh từ","người được, người bị","employee, trainee, refugee","Trọng âm rơi vào chính -ee: employEE"],
+["-ist","Danh từ","người chuyên về","scientist, tourist, economist","Thường không đổi trọng âm"],
+["-ism","Danh từ","chủ nghĩa, hiện tượng","tourism, racism, criticism","Không đổi trọng âm"],
+["-ship","Danh từ","tư cách, mối quan hệ","friendship, leadership, citizenship","Không đổi trọng âm"],
+["-hood","Danh từ","giai đoạn, trạng thái","childhood, neighbourhood, adulthood","Không đổi trọng âm"],
+["-able/-ible","Tính từ","có thể được","sustainable, visible, affordable","Thường giữ trọng âm của từ gốc"],
+["-ful","Tính từ","đầy, có nhiều","useful, harmful, successful","Không đổi trọng âm"],
+["-less","Tính từ","không có","careless, homeless, endless","Không đổi trọng âm"],
+["-ous","Tính từ","có tính chất","dangerous, famous, various","Thường không đổi trọng âm"],
+["-al","Tính từ","thuộc về","national, environmental, cultural","Có thể đổi âm: NAtion /eɪ/ → NAtional /æ/"],
+["-ive","Tính từ","có xu hướng, có tính","creative, effective, expensive","Thường không đổi trọng âm"],
+["-ic/-ical","Tính từ","thuộc về","economic, historical, scientific","Trọng âm rơi vào âm tiết ngay trước: ecoNOmic"],
+["-ize/-ise","Động từ","làm cho thành","modernize, urbanize, criticize","Không đổi trọng âm"],
+["-ify","Động từ","làm cho","simplify, classify, identify","Trọng âm thường ở âm tiết thứ 3 từ cuối: SIMplify, iDENtify"],
+["-en","Động từ","làm cho trở nên","widen, strengthen, shorten","Không đổi trọng âm"],
+["-ly","Trạng từ","một cách","quickly, significantly, gradually","Không đổi trọng âm"],
+["-ese","Tính từ, danh từ","quốc tịch, ngôn ngữ","Vietnamese, Japanese, Chinese","Trọng âm rơi vào chính -ese: VietnaMESE"]];
+
+const W=[
+["irreversible","ir|re|vers|ible","không|lại|quay|có thể được","không thể đảo ngược"],
+["misinterpret","mis|interpret","sai|giải thích","hiểu sai, diễn giải sai"],
+["biodegradable","bio|de|grad|able","sự sống|xuống|bước, bậc|có thể được","có thể phân hủy sinh học"],
+["international","inter|nation|al","giữa|quốc gia|thuộc về","quốc tế"],
+["overestimate","over|estimate","quá mức|ước tính","đánh giá quá cao"],
+["unpredictable","un|pre|dict|able","không|trước|nói|có thể được","không thể đoán trước"],
+["transportation","trans|port|ation","xuyên qua|mang|việc","giao thông, sự vận chuyển"],
+["inspector","in|spect|or","vào trong|nhìn|người","thanh tra viên"],
+["infrastructure","infra|struct|ure","bên dưới|xây|vật","cơ sở hạ tầng"],
+["incredible","in|cred|ible","không|tin|có thể được","khó tin, phi thường"],
+["interrupt","inter|rupt","giữa|làm vỡ","ngắt lời, làm gián đoạn"],
+["deforestation","de|forest|ation","bỏ đi|rừng|việc","nạn phá rừng"],
+["malnutrition","mal|nutri|tion","xấu|nuôi dưỡng|tình trạng","suy dinh dưỡng"],
+["autobiography","auto|bio|graph|y","tự|cuộc đời|viết|danh từ","tự truyện"],
+["chronological","chrono|log|ical","thời gian|trật tự, lời|thuộc về","theo trình tự thời gian"],
+["dehydrated","de|hydr|ated","bỏ đi|nước|bị làm","bị mất nước"],
+["urbanization","urban|iz|ation","thành phố|làm thành|quá trình","quá trình đô thị hóa"],
+["overpopulation","over|popul|ation","quá mức|dân|tình trạng","tình trạng quá tải dân số"],
+["unemployment","un|employ|ment","không|thuê làm|tình trạng","tình trạng thất nghiệp"],
+["counterproductive","counter|product|ive","ngược lại|tạo ra|có tính","phản tác dụng"],
+["invisible","in|vis|ible","không|nhìn|có thể được","vô hình, không nhìn thấy"],
+["audible","aud|ible","nghe|có thể được","có thể nghe thấy"],
+["contradict","contra|dict","ngược lại|nói","mâu thuẫn, nói ngược lại"],
+["emission","e|miss|ion","ra ngoài|gửi, phóng|sự","sự phát thải, khí thải"],
+["distraction","dis|tract|ion","tách ra|kéo|sự","sự xao nhãng"],
+["irrelevant","ir|relev|ant","không|liên quan|có tính","không liên quan"],
+["renewable","re|new|able","lại|mới|có thể được","có thể tái tạo"],
+["illiterate","il|liter|ate","không|chữ|có tính","mù chữ"],
+["multicultural","multi|cultur|al","nhiều|văn hóa|thuộc về","đa văn hóa"],
+["sustainable","sus|tain|able","từ dưới|giữ|có thể được","bền vững"],
+["mortality","mort|al|ity","chết|thuộc về|tính chất","tỷ lệ tử vong"],
+["innovation","in|nov|ation","vào|mới|sự","sự đổi mới, sáng tạo"],
+["pedestrian","ped|estr|ian","chân|đi|người","người đi bộ"],
+["synchronize","syn|chron|ize","cùng|thời gian|làm cho","đồng bộ hóa"],
+["misconception","mis|con|cept|ion","sai|cùng|nắm lấy|sự","quan niệm sai lầm"],
+["irresponsible","ir|respons|ible","không|đáp lại|có thể","vô trách nhiệm"],
+["underestimate","under|estimate","dưới mức|ước tính","đánh giá thấp"],
+["postpone","post|pone","sau|đặt","hoãn lại"],
+["supervise","super|vise","bên trên|nhìn","giám sát"],
+["biodiversity","bio|divers|ity","sự sống|đa dạng|tính chất","đa dạng sinh học"],
+["photosynthesis","photo|syn|thesis","ánh sáng|cùng|đặt, ghép","quang hợp"],
+["thermometer","thermo|meter","nhiệt|đo","nhiệt kế"],
+["manuscript","manu|script","tay|viết","bản viết tay, bản thảo"],
+["immortal","im|mort|al","không|chết|có tính","bất tử"],
+["telescope","tele|scope","xa|nhìn","kính thiên văn"],
+["exclude","ex|clude","ra ngoài|đóng","loại trừ, không cho vào"],
+["prehistoric","pre|histor|ic","trước|lịch sử|thuộc về","thời tiền sử"],
+["disadvantage","dis|advantage","không|lợi thế","bất lợi, nhược điểm"]];
+
+const T=[
+["ed-u-cate",0],["ed-u-ca-tion",2],["pho-to-graph",0],["pho-tog-ra-phy",1],["pho-to-graph-ic",2],
+["e-con-o-my",1],["ec-o-nom-ic",2],["a-ble",0],["a-bil-i-ty",1],["e-qual",0],["e-qual-i-ty",1],
+["de-moc-ra-cy",1],["dem-o-crat-ic",2],["pol-i-tics",0],["po-lit-i-cal",1],["pol-i-ti-cian",2],
+["de-vel-op",1],["de-vel-op-ment",1],["em-ploy",1],["em-ploy-ee",2],["his-to-ry",0],["his-tor-i-cal",1],
+["en-vi-ron-ment",1],["en-vi-ron-men-tal",3],["sci-ence",0],["sci-en-tif-ic",2],["Ja-pan",1],["Jap-a-nese",2],
+["hap-py",0],["un-hap-pi-ness",1],["tech-nol-o-gy",1],["tech-no-log-i-cal",2],["sig-nif-i-cant",1],["pop-u-la-tion",2],["com-mu-ni-ca-tion",4],["iden-ti-fy",1]];
+
+const L=[
+["The city has grown rapidly. ___, traffic congestion has become a serious problem.","As a result","However|In contrast|For instance","Chỉ kết quả: vì thành phố lớn nhanh nên kẹt xe."],
+["Some people prefer public transport. ___, others rely on private cars.","On the other hand","Therefore|Moreover|As a result","Đưa ra mặt đối lập, hay dùng khi bàn hai quan điểm."],
+["Fast food is cheap. ___, it is often high in fat and sugar.","However","Therefore|For example|Similarly","Tương phản: rẻ nhưng không lành mạnh. Đứng đầu câu, sau có dấu phẩy."],
+["Exercise improves physical health. ___, it can reduce stress.","Moreover","However|Otherwise|Instead","Bổ sung thêm ý cùng chiều. Tương tự: Furthermore, In addition."],
+["___ the high cost, many students choose to study abroad.","Despite","Although|However|Because","Despite / In spite of + danh từ hoặc V-ing, không theo sau bởi mệnh đề."],
+["___ it was raining, the event went ahead.","Although","Despite|In spite of|However","Although / Even though + mệnh đề (S + V)."],
+["Many jobs could be automated. ___, cashiers and drivers may be replaced by machines.","For example","However|Nevertheless|In conclusion","Đưa ví dụ minh họa. Tương tự: For instance."],
+["Governments should invest in renewable energy ___ reduce carbon emissions.","in order to","so that|because|despite","Chỉ mục đích + động từ nguyên mẫu. so that + mệnh đề."],
+["Online learning is flexible, ___ classroom learning offers more interaction.","whereas","therefore|moreover|despite","Đối chiếu hai đối tượng trong cùng một câu."],
+["___, I believe the advantages outweigh the disadvantages.","In conclusion","For instance|Furthermore|Meanwhile","Mở đoạn kết luận Writing Task 2. Tương tự: To sum up."],
+["Unemployment rose sharply in 2020 ___ the pandemic.","due to","because|although|so that","due to / because of + danh từ."],
+["Many young people cannot afford houses ___ property prices have risen dramatically.","because","due to|despite|although","because + mệnh đề (S + V)."],
+["Students should learn practical skills, ___ cooking and managing money.","such as","in addition|as a result|whereas","such as + danh từ để liệt kê ví dụ ngay trong câu."],
+["Recycling is important. ___, it is not enough to solve the waste problem on its own.","Nevertheless","Therefore|Furthermore|For instance","Tương phản trang trọng, mạnh hơn However."],
+["Prices increased in the first quarter. ___, sales remained stable.","Meanwhile","Consequently|For example|In addition","Hai việc xảy ra cùng thời gian, rất hợp Task 1."],
+["The number of cars rose to 5 million, ___ the number of bicycles fell.","while","so|because|despite","So sánh hai xu hướng ngược nhau trong Task 1."],
+["Parents play a key role in education. ___, teachers also have a responsibility.","Similarly","Therefore|For instance|Otherwise","Tương đồng: giống như ý trước."],
+["Students must submit the work on time; ___, they will lose marks.","otherwise","therefore|moreover|whereas","Nếu không thì."],
+["Not only does pollution harm health, ___ it also damages the economy.","but","and|so|or","Cấu trúc Not only ... but (also) ..."],
+["___ technology has many benefits, it also creates new problems.","While","Despite|However|Because of","While đầu câu = Although, dùng để nhượng bộ."],
+["Smoking is harmful to health. ___, it should be banned in public places.","Therefore","However|Although|For instance","Chỉ hệ quả logic, trang trọng hơn So."]];
+
+const C=[
+["We need to ___ a decision before Friday.","make","do|create|get","make a decision = đưa ra quyết định."],
+["I usually ___ my homework after dinner.","do","make|take|play","do homework, do housework, do research."],
+["Governments should ___ action on climate change.","take","do|make|give","take action = hành động."],
+["The new policy will ___ a significant effect on small businesses.","have","do|take|give","have an effect / an impact on."],
+["It is hard to ___ attention when you are tired.","pay","give|make|do","pay attention = chú ý."],
+["Air pollution ___ a serious threat to public health.","poses","makes|does|gives","pose a threat / a risk = gây ra mối đe dọa."],
+["Children should ___ responsibility for their actions.","take","make|do|have","take responsibility for."],
+["The government plans to ___ taxes on sugary drinks.","raise","rise|grow|lift","raise + tân ngữ (nâng cái gì lên); rise không có tân ngữ."],
+["Unemployment ___ sharply in 2020.","rose","raised|grew up|lifted","rise (tự tăng) – rose – risen. Hay dùng trong Task 1."],
+["There has been a ___ increase in the number of tourists.","significant","strong|heavy|tall","a significant / sharp / dramatic increase."],
+["___ rain caused flooding in many areas.","Heavy","Strong|Big|Thick","heavy rain, heavy traffic."],
+["I drink ___ coffee to stay awake.","strong","heavy|powerful|thick","strong coffee, strong wind."],
+["The company ___ a profit of $2 million last year.","made","did|took|won","make a profit / a loss."],
+["I'm ___ a lot of pressure at work.","under","in|on|at","under pressure = chịu áp lực."],
+["He has a ___ interest in politics.","keen","sharp|hot|fast","a keen interest = rất quan tâm."],
+["We should ___ advantage of free online courses.","take","make|have|use","take advantage of = tận dụng."],
+["It ___ sense to save money for the future.","makes","does|has|gives","make sense = hợp lý."],
+["Tourism ___ jobs for local people.","creates","does|takes|gives up","create jobs / employment."],
+["Regular exercise can ___ the risk of heart disease.","reduce","decline|fall|less","reduce / lower the risk of."],
+["The two countries finally ___ an agreement on trade.","reached","arrived|did|came","reach an agreement / a conclusion."],
+["Learning a language takes time, but practice ___ perfect.","makes","does|gets|takes","Practice makes perfect = có công mài sắt có ngày nên kim."],
+["I've never tried surfing, but I'd love to ___ it a try.","give","make|do|take","give something a try = thử làm gì."],
+["I couldn't agree ___. Public transport should be free.","more","most|better|much","I couldn't agree more = tôi hoàn toàn đồng ý (Speaking)."],
+["Whether I study at night or in the morning ___ on my schedule.","depends","relies|decides|bases","It depends on... = tùy vào."],
+["To be ___, I've never really thought about it.","honest","true|real|truth","Câu đệm tự nhiên trong Speaking để có thời gian nghĩ."],
+["___ speaking, I prefer living in the countryside.","Generally","General|Normal|Usual","Generally speaking = nói chung."]];
+
+const X=[
+["It is widely ___ that education is the key to success.","believed","believe|believing|belief","It is widely believed that... (bị động khách quan, Task 2)."],
+["___ is no doubt that technology has changed our lives.","There","It|This|That","There is no doubt that... = Không còn nghi ngờ gì..."],
+["___ people read, the more knowledge they gain.","The more","More|The most|Most","So sánh kép: The more..., the more..."],
+["Not only ___ cycling good for health, but it also reduces pollution.","is","it is|does|has","Đảo ngữ Not only + trợ động từ + S."],
+["If governments ___ more in public transport, traffic would improve.","invested","invest|will invest|had invested","Câu điều kiện loại 2: If + quá khứ, would + V."],
+["Had I known about the exam, I ___ harder.","would have studied","would study|will study|studied","Đảo ngữ điều kiện loại 3: Had + S + V3."],
+["The chart ___ the number of tourists visiting three countries between 2000 and 2020.","illustrates","illustrate|illustrated|illustrating","Mở bài Task 1: The chart illustrates / shows / compares..."],
+["The number of students rose ___ 20% to 35%.","from","at|by|in","rise from X to Y."],
+["Sales fell ___ 10% over the period.","by","to|at|with","fall by + lượng thay đổi; fall to + mức cuối."],
+["It is essential ___ children learn to swim.","that","which|what|for","It is essential that + S + V nguyên mẫu."],
+["Children who spend too much time online ___ less physically active.","tend to be","tend being|are tend to|tending","tend to + V = có xu hướng."],
+["___ to some people, money is the most important factor in choosing a job.","According","Accordingly|Accord|In according","According to = theo như."],
+["___ the fact that cars are convenient, they cause serious pollution.","Despite","Although|Even though|However","Despite the fact that + mệnh đề."],
+["One of the main reasons ___ this trend is the rise of the internet.","for","of|about|to","the reason for something."],
+["As far as I am ___, university education should be free.","concerned","concern|concerning|concerns","As far as I am concerned = theo tôi thì."],
+["What I like most about my hometown ___ its street food.","is","are|being|be","Câu chẻ What... is... (Speaking): nhấn mạnh ý chính."],
+["It was not until 2010 ___ smartphones became popular in Vietnam.","that","when|which|then","It was not until... that... = mãi đến... mới..."],
+["The more you practise, ___ you become.","the more confident","more confident|the most confident|the confident","So sánh kép với tính từ dài."],
+["I'd rather ___ at home than go out tonight.","stay","staying|to stay|stayed","would rather + V nguyên mẫu + than + V."],
+["This problem ___ be solved by governments alone.","cannot","must not|doesn't|isn't","Bị động với động từ khuyết thiếu: cannot be + V3."]];
+
+const DECKS=[
+{k:"p",name:"Tiền tố",desc:"Mảnh đứng đầu, đổi nghĩa: un-, in-, dis-, re-…",n:P.length},
+{k:"r",name:"Gốc từ",desc:"Lõi nghĩa Latin và Hy Lạp: spect, port, dict…",n:R.length},
+{k:"s",name:"Hậu tố",desc:"Mảnh đứng cuối, đổi loại từ và trọng âm",n:S.length},
+{k:"w",name:"Giải mã từ",desc:"Đoán nghĩa từ dài nhờ tách mảnh",n:W.length},
+{k:"b",name:"Ghép từ",desc:"Tự lắp mảnh thành từ đúng nghĩa",n:W.length},
+{k:"t",name:"Trọng âm",desc:"Chọn âm tiết được nhấn khi thêm hậu tố",n:T.length},
+{k:"l",name:"Từ nối IELTS",desc:"However, whereas, due to… cho Writing",n:L.length},
+{k:"c",name:"Cách nói tự nhiên",desc:"Collocation và câu đệm như người bản xứ",n:C.length},
+{k:"x",name:"Cấu trúc câu",desc:"Mẫu câu ăn điểm Writing và Speaking",n:X.length}];
+const DN=Object.fromEntries(DECKS.map(d=>[d.k,d.name]));
+const ALL=DECKS.flatMap(d=>Array.from({length:d.n},(_,i)=>d.k+i));
+
+// ---------- HELPERS ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dayNum=(d=new Date())=>Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);
+const INT=[0,1,3,7,14,30,60];
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+// ---------- STATE ----------
+const KEY="goctu-v1";
+let st={c:{},days:{},nd:{d:0,n:0},goal:15,rate:1};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.c)st=Object.assign(st,s)}catch(e){}
+let ref=null,remoteReady=false,saveT=null,lastRemote="";
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+ if(!ref||!remoteReady)return;
+ clearTimeout(saveT);
+ saveT=setTimeout(async()=>{
+  const body=JSON.stringify(st);if(body===lastRemote)return;
+  try{await ref.set(JSON.parse(body));lastRemote=body;$("#save").textContent="Đã lưu vào tài khoản lúc "+new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}
+  catch(e){$("#save").textContent="Chưa lưu được lên tài khoản, vẫn giữ trên máy này"}
+ },1200);
+}
+function newerLocal(r){for(const id in st.c){const b=r.c&&r.c[id];if(!b||(st.c[id].t||0)>(b.t||0))return true}return false}
+function merge(r){
+ if(!r||!r.c)return;
+ for(const id in r.c){const a=st.c[id],b=r.c[id];if(!a||(b.t||0)>(a.t||0))st.c[id]=b}
+ for(const d in r.days||{})st.days[d]=Math.max(st.days[d]||0,r.days[d]);
+ if(r.nd&&r.nd.d>=st.nd.d)st.nd={d:r.nd.d,n:Math.max(r.nd.d===st.nd.d?st.nd.n:0,r.nd.n)};
+ if(r.goal)st.goal=r.goal;if(r.rate)st.rate=r.rate;
+}
+
+// ---------- CARD BUILD ----------
+function pick(pool,correct,n=3){return shuf([...new Set(pool.filter(x=>x!==correct))]).slice(0,n)}
+function build(id){
+ const k=id[0],i=+id.slice(1);
+ if(k==="p"||k==="r"){const A=k==="p"?P:R,[m,mean,ex,tip]=A[i];
+  return{type:"mc",prompt:m,say:ex.split(",")[0],q:k==="p"?"Tiền tố này nghĩa là gì?":"Gốc từ này nghĩa là gì?",ans:mean,opts:shuf([mean,...pick(A.map(a=>a[1]),mean)]),
+   ex:`<p><b>${esc(m)}</b> = ${esc(mean)}</p><p>Ví dụ: ${esc(ex)}</p><p>Mẹo nhớ: ${esc(tip)}</p>`,sayEx:ex}}
+ if(k==="s"){const[m,type,mean,ex,stress]=S[i],ans=type+": "+mean;
+  return{type:"mc",prompt:m,say:ex.split(",")[0],q:"Hậu tố này tạo ra loại từ gì, nghĩa gì?",ans,opts:shuf([ans,...pick(S.map(a=>a[1]+": "+a[2]),ans)]),
+   ex:`<p><b>${esc(m)}</b> → ${esc(ans)}</p><p>Ví dụ: ${esc(ex)}</p><p>Cách đọc: ${esc(stress)}</p>`,sayEx:ex}}
+ if(k==="w"){const[w,p,g,mean]=W[i];
+  return{type:"mc",prompt:w,say:w,q:"Tách mảnh trong đầu rồi đoán nghĩa:",ans:mean,opts:shuf([mean,...pick(W.map(a=>a[3]),mean)]),ex:partsHtml(p,g)+`<p><b>${esc(w)}</b> = ${esc(mean)}</p>`}}
+ if(k==="b"){const[w,p,g,mean]=W[i];const parts=p.split("|");
+  const decoys=pick(["un","re","dis","pre","ness","ment","ful","less","ive","ex","sub","tion","ity","al"].filter(d=>!parts.includes(d)),"",2);
+  return{type:"build",word:w,mean,parts,pool:shuf([...parts,...decoys]),ex:partsHtml(p,g)}}
+ if(k==="t"){const[s,ix]=T[i];const syl=s.split("-");
+  return{type:"stress",syl,ans:ix,word:syl.join(""),ex:`<p><b>${syl.map((x,j)=>j===ix?x.toUpperCase():x).join("·")}</b></p><p>${esc(stressRule(syl,ix))}</p>`}}
+ const A={l:L,c:C,x:X}[k],[s,a,d,note]=A[i];
+ return{type:"mc",cloze:s,say:s.replace("___",a),q:{l:"Chọn từ nối đúng:",c:"Chọn từ người bản xứ hay dùng:",x:"Hoàn thành cấu trúc:"}[k],ans:a,opts:shuf([a,...d.split("|")]),ex:`<p>${esc(s).replace("___","<b>"+esc(a)+"</b>")}</p><p>${esc(note)}</p>`}
+}
+function partsHtml(p,g){const a=p.split("|"),b=g.split("|");return'<div class="parts">'+a.map((x,j)=>`<span class="part"><b>${esc(x)}</b><small>${esc(b[j]||"")}</small></span>`).join("")+"</div>"}
+function stressRule(syl,ix){const w=syl.join("");
+ if(/(tion|sion)$/.test(w))return"Đuôi -tion/-sion: nhấn ngay âm tiết trước nó.";
+ if(/(ity)$/.test(w))return"Đuôi -ity: nhấn ngay âm tiết trước nó.";
+ if(/(ic|ical)$/.test(w))return"Đuôi -ic/-ical: nhấn ngay âm tiết trước nó.";
+ if(/(phy|cy|gy|my)$/.test(w)&&syl.length>=4)return"Đuôi -phy, -cy, -gy, -my: nhấn âm tiết thứ 3 từ cuối.";
+ if(/(ee|ese)$/.test(w))return"Đuôi -ee/-ese: nhấn vào chính đuôi.";
+ if(/(ment|ness)$/.test(w))return"Đuôi -ment/-ness không đổi trọng âm, giữ như từ gốc.";
+ if(/tal$/.test(w))return"-al sau -ment: trọng âm dời đến -men-.";
+ if(/cian$/.test(w))return"Đuôi -cian (người): nhấn ngay âm tiết trước nó.";
+ if(/fy$/.test(w))return"Đuôi -ify: nhấn âm tiết thứ 3 từ cuối.";
+ return"So sánh với các từ cùng họ để thấy trọng âm di chuyển.";}
+
+// ---------- QUEUE / SRS ----------
+const today=()=>dayNum();
+function due(ids){const t=today();return ids.filter(id=>st.c[id]&&st.c[id].d<=t)}
+function fresh(ids){return ids.filter(id=>!st.c[id])}
+function newLeft(){return st.nd.d===today()?Math.max(0,st.goal-st.nd.n):st.goal}
+let sess={name:"Ôn hôm nay",q:[],deck:null,extra:false,ok:0,bad:0,done:0},cur=null,answered=false;
+function start(deck,extra){
+ const ids=deck?ALL.filter(id=>id[0]===deck):ALL;
+ let q=shuf(due(ids));
+ const nl=deck?Math.max(newLeft(),8):newLeft();
+ // new cards: keep natural order within deck so easier ones first, interleave decks
+ let nw=fresh(ids);
+ if(!deck){const by={};nw.forEach(id=>(by[id[0]]=by[id[0]]||[]).push(id));nw=[];let more=true;while(more){more=false;for(const k in by){const x=by[k].shift();if(x){nw.push(x);more=true}}}}
+ q=q.concat(nw.slice(0,nl));
+ extra=false;
+ if(!q.length&&deck){q=shuf(ids).slice(0,12);extra=true}
+ if(!deck)q=shuf(q);
+ sess={name:deck?DN[deck]:"Ôn hôm nay",q,deck,extra,ok:0,bad:0,done:0,total:q.length};
+ next();
+}
+function next(){cur=sess.q.shift()||null;answered=false;render()}
+function grade(ok){
+ const id=cur,t=today(),c=st.c[id];
+ if(!c){if(st.nd.d!==t)st.nd={d:t,n:0};st.nd.n++}
+ const s=c?{...c}:{b:0,d:t,n:0,w:0};
+ s.n++;s.t=Date.now();
+ if(ok){if(!sess.extra||!c){s.b=Math.min((c&&s.b>0?s.b:0)+1,6);s.d=t+INT[s.b]}sess.ok++}
+ else{s.b=0;s.d=t+1;s.w++;sess.bad++;if(sess.q.length>=2)sess.q.splice(2,0,id);else sess.q.push(id)}
+ st.c[id]=s;st.days[t]=(st.days[t]||0)+1;sess.done++;
+ save();stats();
+}
+
+// ---------- RENDER ----------
+const card=$("#card");
+let model=null;
+function render(){
+ if(!cur){
+  const todayDue=due(ALL).length;
+  card.innerHTML=`<div class="done"><b>${sess.done?sess.ok+"/"+sess.done:"✓"}</b><h2 style="margin-top:12px">${sess.done?"Xong "+esc(sess.name)+"!":"Không còn thẻ cần ôn"}</h2>
+  <p class="q">${sess.done?`Bạn đúng ${sess.ok} lần, sai ${sess.bad} lần. Thẻ sai sẽ gặp lại vào ngày mai.`:"Bạn đã hoàn thành phần hôm nay. Có thể luyện thêm một bộ bên dưới."}</p>
+  <div class="next" style="justify-content:center">${todayDue+newLeft()>0?'<button class="btn" id="again">Ôn tiếp hôm nay</button>':""}<button class="btn ghost" id="more">Luyện thêm ngẫu nhiên</button></div></div>`;
+  $("#again")?.addEventListener("click",()=>start(null));
+  $("#more").addEventListener("click",()=>{sess={name:"Luyện thêm",q:shuf(ALL.filter(id=>st.c[id])).slice(0,12),extra:true,ok:0,bad:0,done:0};if(!sess.q.length)sess.q=shuf(ALL).slice(0,12);sess.total=sess.q.length;next()});
+  return;
+ }
+ model=build(cur);
+ const isNew=!st.c[cur];
+ const left=sess.q.length+1;
+ let h=`<div class="meta"><span class="pill">${esc(DN[cur[0]])}${isNew?" · thẻ mới":""}${sess.extra?" · luyện thêm":""}</span><span>${esc(sess.name)} · còn ${left} thẻ</span></div>`;
+ if(model.type==="mc"){
+  h+=model.cloze?`<p class="q">${esc(model.q)}</p><div class="prompt sent"><span>${esc(model.cloze).replace("___",'<span class="blank" id="blank">&nbsp;</span>')}</span></div>`
+   :`<div class="prompt"><span>${esc(model.prompt)}</span>${sayBtn()}</div><p class="q">${esc(model.q)}</p>`;
+  h+=`<div class="opts">${model.opts.map((o,j)=>`<button class="opt" data-o="${j}"><kbd>${j+1}</kbd><span>${esc(o)}</span></button>`).join("")}</div>`;
+ }else if(model.type==="stress"){
+  h+=`<div class="prompt"><span>${esc(model.word)}</span>${sayBtn()}</div><p class="q">Âm tiết nào được nhấn trọng âm?</p><div class="syl">${model.syl.map((s,j)=>`<button class="opt" data-o="${j}">${esc(s)}</button>`).join("")}</div>`;
+ }else{
+  model.sel=[];
+  h+=`<p class="q">Ghép các mảnh thành từ có nghĩa:</p><div class="prompt sent"><span>“${esc(model.mean)}”</span></div><div class="slots" id="slots" aria-label="Từ đang ghép"></div><div class="parts" id="pool">${model.pool.map((p,j)=>`<button class="chip" data-p="${j}">${esc(p)}</button>`).join("")}</div>`;
+ }
+ h+=`<div id="fb"></div><div class="next" id="nx"></div>`;
+ card.innerHTML=h;
+ card.querySelectorAll("[data-o]").forEach(b=>b.addEventListener("click",()=>answer(+b.dataset.o)));
+ card.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>tapPart(+b.dataset.p)));
+ card.querySelectorAll(".say").forEach(b=>b.addEventListener("click",()=>speak(model.say||model.word,b)));
+ if(model.type==="build")drawSlots();
+ if(model.type==="stress")model.say=model.word;
+}
+function sayBtn(){return`<button class="say" aria-label="Nghe phát âm">${SPK}</button>`}
+function answer(j){
+ if(answered)return;answered=true;
+ const btns=[...card.querySelectorAll("[data-o]")];btns.forEach(b=>b.disabled=true);
+ let ok;
+ if(model.type==="stress"){ok=j===model.ans;btns[model.ans].classList.add("ok");}
+ else{ok=model.opts[j]===model.ans;btns[model.opts.indexOf(model.ans)].classList.add("ok");if(model.cloze)$("#blank").textContent=model.ans}
+ if(!ok)btns[j].classList.add("bad");
+ feedback(ok);
+}
+function tapPart(j){
+ if(answered)return;
+ const i=model.sel.indexOf(j);if(i>=0)model.sel.splice(i,1);else model.sel.push(j);
+ drawSlots();
+}
+function drawSlots(){
+ $("#slots").innerHTML=model.sel.map(j=>`<button class="chip" data-s="${j}">${esc(model.pool[j])}</button>`).join("")||'<span class="q" style="margin:8px">Chạm vào mảnh bên dưới</span>';
+ $("#slots").querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>tapPart(+b.dataset.s)));
+ card.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("used",model.sel.includes(+b.dataset.p)));
+ const nx=$("#nx");
+ if(!answered)nx.innerHTML=`<button class="btn ghost" id="giveup">Không biết</button><button class="btn" id="chk" ${model.sel.length?"":"disabled"}>Kiểm tra</button>`,
+  $("#chk").addEventListener("click",checkBuild),$("#giveup").addEventListener("click",()=>{model.sel=[];checkBuild()});
+}
+function checkBuild(){
+ if(answered)return;answered=true;
+ const got=model.sel.map(j=>model.pool[j]).join("");const ok=got===model.word;
+ card.querySelectorAll(".chip").forEach(b=>b.disabled=true);
+ model.say=model.word;feedback(ok,got);
+}
+function feedback(ok,got){
+ grade(ok);
+ const fb=$("#fb");
+ const sayable=model.say||model.word;
+ fb.innerHTML=`<div class="explain"><p class="verdict ${ok?"ok":"bad"}">${ok?"Chính xác!":"Chưa đúng"+(got?`: bạn ghép “${esc(got)}”, đáp án là “${esc(model.word)}”`:"")+". Thẻ này sẽ quay lại sớm."}</p>${model.ex}</div>`;
+ $("#nx").innerHTML=`<button class="say" id="sayx" aria-label="Nghe">${SPK}</button><button class="btn" id="go">Tiếp ↵</button>`;
+ $("#sayx").addEventListener("click",e=>speak(model.sayEx||sayable,e.currentTarget));
+ $("#go").addEventListener("click",next);$("#go").focus({preventScroll:true});
+ speak.ready=true;speak(sayable,null,true);
+}
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+ if(!answered&&/^[1-9]$/.test(e.key)){const b=card.querySelector(`[data-o="${+e.key-1}"]`);if(b){e.preventDefault();b.click()}}
+ else if(answered&&e.key==="Enter"&&document.activeElement?.id!=="go"){e.preventDefault();next()}
+});
+
+// ---------- SPEECH ----------
+let tts=null;
+function speak(text,btn,auto){
+ if(!text)return;
+ if(auto&&!speak.ready)return;
+ speak.ready=true;
+ btn?.classList.add("on");const off=()=>btn?.classList.remove("on");
+ const fallback=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=st.rate;u.onend=off;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){off()}};
+ if(tts)tts.speak(text,{language:"en",rate:st.rate}).then(off,()=>{off();fallback()});
+ else fallback();
+}
+document.addEventListener("click",()=>{speak.ready=true},{once:true});
+
+// ---------- SIDE / STATS ----------
+function streak(){let t=today(),n=0;if(!st.days[t])t--;while(st.days[t]){n++;t--}return n}
+function stats(){
+ const mastered=ALL.filter(id=>st.c[id]&&st.c[id].b>=4).length,seen=ALL.filter(id=>st.c[id]).length;
+ const d=due(ALL).length+newLeft();
+ $("#stats").innerHTML=[[d,"cần làm hôm nay"],[streak(),"ngày liên tiếp"],[mastered,"thẻ đã thuộc"],[seen+"/"+ALL.length,"thẻ đã gặp"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+ const t=today(),done=st.days[t]||0;
+ $("#today").innerHTML=`<p style="margin:0">Đã làm <b>${done}</b> lượt hôm nay. Còn <b>${due(ALL).length}</b> thẻ đến hạn và <b>${newLeft()}</b> thẻ mới.</p>`;
+ const days=[...Array(7)].map((_,j)=>t-6+j),mx=Math.max(10,...days.map(x=>st.days[x]||0));
+ const wd=["CN","T2","T3","T4","T5","T6","T7"];
+ $("#week").innerHTML=days.map(x=>{const n=st.days[x]||0,dt=new Date((x)*864e5);return`<div title="${n} lượt"><i style="height:${Math.round(n/mx*100)}%"></i>${wd[dt.getUTCDay()]}</div>`}).join("");
+ $("#decks").innerHTML=DECKS.map(dk=>{const ids=ALL.filter(id=>id[0]===dk.k),m=ids.filter(id=>st.c[id]&&st.c[id].b>=4).length,s=ids.filter(id=>st.c[id]).length,du=due(ids).length;
+  return`<button class="deck" data-d="${dk.k}"><h3>${esc(dk.name)}</h3><p>${esc(dk.desc)}</p><small>${s}/${dk.n} đã gặp · ${m} đã thuộc${du?` · <b>${du} đến hạn</b>`:""}</small><span class="bar"><i style="width:${Math.round(s/dk.n*100)}%"></i></span></button>`}).join("");
+ document.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{start(b.dataset.d);window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}));
+}
+$("#goal").value=String(st.goal);$("#voice").value=String(st.rate);
+$("#goal").addEventListener("change",e=>{st.goal=+e.target.value;save();stats()});
+$("#voice").addEventListener("change",e=>{st.rate=+e.target.value;save()});
+
+// ---------- LIBRARY ----------
+const LIB={p:["Tiền tố",["Mảnh","Nghĩa","Ví dụ","Mẹo nhớ"],P.map(a=>[a[0],a[1],a[2],a[3]])],
+ r:["Gốc từ",["Gốc","Nghĩa","Ví dụ","Mẹo nhớ"],R.map(a=>[a[0],a[1],a[2],a[3]])],
+ s:["Hậu tố",["Đuôi","Loại từ","Nghĩa","Ví dụ","Trọng âm"],S],
+ w:["Giải mã từ",["Từ","Mảnh","Nghĩa từng mảnh","Nghĩa"],W.map(a=>[a[0],a[1].replace(/\|/g," + "),a[2].replace(/\|/g," + "),a[3]])],
+ l:["Từ nối",["Từ nối","Câu mẫu","Cách dùng"],L.map(a=>[a[1],a[0].replace("___",a[1]),a[3]])],
+ c:["Cách nói tự nhiên",["Từ","Câu mẫu","Ghi chú"],C.map(a=>[a[1],a[0].replace("___",a[1]),a[3]])],
+ x:["Cấu trúc",["Điền","Câu mẫu","Cấu trúc"],X.map(a=>[a[1],a[0].replace("___",a[1]),a[3]])]};
+let libK="p";
+$("#tabs").innerHTML=Object.entries(LIB).map(([k,v])=>`<button class="tab" data-t="${k}" aria-pressed="${k===libK}">${esc(v[0])}</button>`).join("");
+$("#tabs").querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{libK=b.dataset.t;$("#tabs").querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));lib()}));
+function lib(){
+ const [,head,rows]=LIB[libK],f=$("#find").value.trim().toLowerCase();
+ const rs=rows.filter(r=>!f||r.join(" ").toLowerCase().includes(f));
+ $("#lib").innerHTML=`<thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join("")}<th>Nghe</th></tr></thead><tbody>${rs.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}<td><button class="say" data-say="${esc(libK==="p"||libK==="r"||libK==="s"?r[libK==="s"?3:2]:libK==="w"?r[0]:r[1])}" aria-label="Nghe">${SPK}</button></td></tr>`).join("")||`<tr><td colspan="${head.length+1}">Không tìm thấy</td></tr>`}</tbody>`;
+ $("#lib").querySelectorAll("[data-say]").forEach(b=>b.addEventListener("click",()=>speak(b.dataset.say,b)));
+}
+$("#find").addEventListener("input",lib);
+
+// ---------- BOOT ----------
+stats();lib();start(null);
+
+(async()=>{
+ const sv=$("#save");
+ const timer=setTimeout(()=>{if(!remoteReady)sv.textContent="Đang lưu trên trình duyệt này"},10000);
+ try{
+  claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+  const db=await claude.use("db"),u=await claude.use("user");
+  if(!db||!u){clearTimeout(timer);sv.textContent="Đang lưu trên trình duyệt này";return}
+  const uid=await u.id();
+  ref=db.doc("data/users/"+uid+"/state");
+  ref.onSnapshot(s=>{
+   if(s.metadata&&s.metadata.fromCache&&!s.exists)return;
+   clearTimeout(timer);
+   const r=s.exists?s.data():null;
+   if(r){lastRemote=JSON.stringify(r);const before=JSON.stringify(st);merge(JSON.parse(lastRemote));if(JSON.stringify(st)!==before){stats();if(!sess.done&&!answered)start(sess.deck)}}
+   remoteReady=true;sv.textContent="Tiến độ được lưu vào tài khoản của bạn";
+   if(!r||newerLocal(r))save();
+  },()=>{clearTimeout(timer);sv.textContent="Đang lưu trên trình duyệt này"});
+ }catch(e){clearTimeout(timer);sv.textContent="Đang lưu trên trình duyệt này"}
+})();
+}
+</script>
+</body>
+</html>
