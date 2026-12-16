@@ -4,6 +4,10 @@
 
 ## Cách dùng
 
+**Dùng ngay trên web:** https://vndt1998-netizen.github.io/goc-tu-app/
+
+Hoặc dùng ngoại tuyến:
+
 1. Tải file `index.html` về máy (bấm vào file, rồi chọn nút **Download raw file**).
 2. Mở file đó bằng trình duyệt (Chrome, Edge, Safari, Firefox…). Không cần cài đặt gì thêm.
 3. Học bình thường. Tiến độ được lưu trong **localStorage** của chính trình duyệt đó.
